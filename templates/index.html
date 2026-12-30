@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">AI-ASSISTED EMAIL SECURITY</div><h1>Don't let hidden threats<br><span>reach your inbox.</span></h1><p>Scan suspicious emails, inspect links and review warning signs in one place.</p></section>
+<section class="stats"><div><b>{{ total }}</b><span>Total scans</span></div><div><b>{{ high }}</b><span>High-risk results</span></div><div><b>5</b><span>Analysis layers</span></div></section>
+<section class="panel"><div class="section-title"><div><div class="eyebrow">EMAIL INSPECTOR</div><h2>Scan an email</h2></div><span class="pill">Local prototype</span></div>
+<form action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data">
+<div class="two"><label>Sender address <small>Optional</small><input name="sender" placeholder="security@example.com"></label><label>Email subject <small>Optional</small><input name="subject" placeholder="Your email subject"></label></div>
+<label>Paste email content<textarea name="email_text" rows="8" placeholder="Paste the full email message here..."></textarea></label>
+<div class="uploadbox"><div><b>Or upload an email file</b><p>Supported: .eml and .txt · maximum 2 MB</p></div><input type="file" name="email_file" accept=".eml,.txt"></div>
+<button class="primary" type="submit">⌕ &nbsp; Scan email</button></form></section>
+<section class="grid3"><article class="feature"><div class="ficon">✉</div><h3>Email content</h3><p>Find urgency, credential requests, payment pressure and reward-bait wording.</p></article><article class="feature"><div class="ficon">↗</div><h3>Link inspection</h3><p>Inspect URL structure without opening or visiting the destination.</p></article><article class="feature"><div class="ficon">◈</div><h3>Sender & files</h3><p>Review sender header inconsistencies and attachment metadata from .eml files.</p></article></section>
+<section class="panel"><div class="section-title"><h2>Recent scans</h2><a href="{{ url_for('history') }}">View history →</a></div>
+{% if recent %}<div class="tablewrap"><table><tr><th>Subject</th><th>Classification</th><th>Score</th><th></th></tr>{% for r in recent %}<tr><td>{{ r.subject or "(No subject)" }}</td><td><span class="status {{ r.category|lower|replace(' ','-') }}">{{ r.category }}</span></td><td>{{ r.score }}/100</td><td><a href="{{ url_for('report',scan_id=r.id) }}">PDF</a></td></tr>{% endfor %}</table></div>{% else %}<p class="muted">No scans yet. Your first scan will appear here.</p>{% endif %}</section>
+<div class="warning"><b>Important:</b> PHISHLOCK is an educational prototype. It does not connect to your mailbox, execute attachments, visit links or guarantee that an email is safe. Avoid submitting confidential email content.</div>
+{% endblock %}
